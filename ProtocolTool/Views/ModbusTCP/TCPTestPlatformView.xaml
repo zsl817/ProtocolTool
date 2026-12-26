@@ -1,0 +1,162 @@
+﻿<UserControl x:Class="ProtocolTool.Views.ModbusTCP.TCPTestPlatformView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:ProtocolTool.Views.ModbusTCP" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" d:DesignHeight="600" d:DesignWidth="900"
+             mc:Ignorable="d">
+    <Grid x:Name="rootGrid" Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <!--  通信参数  -->
+            <RowDefinition Height="*" />
+            <!--  读写测试  -->
+        </Grid.RowDefinitions>
+
+        <!--  ===== 1. 通信参数 =====  -->
+        <GroupBox x:Name="grpCommunication" Grid.Row="0" Margin="0,0,0,8" Header="通信参数">
+            <Grid x:Name="gridCommunication" Margin="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!--  第一行  -->
+                <Label x:Name="lblIp" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center"
+                       Content="IP地址:" />
+                <TextBox x:Name="txtIPAddress" Grid.Row="0" Grid.Column="1" Margin="4,3,12,3"
+                         VerticalContentAlignment="Center"
+                         Text="{Binding IPAddress}" />
+
+                <Label x:Name="lblPort" Grid.Row="0" Grid.Column="2" VerticalAlignment="Center"
+                       Content="端口号:" />
+                <TextBox x:Name="txtPort" Grid.Row="0" Grid.Column="3" Margin="4,3,12,3"
+                         VerticalContentAlignment="Center"
+                         Text="{Binding Port}" />
+
+                <Label x:Name="lblEndian" Grid.Row="0" Grid.Column="4" VerticalAlignment="Center"
+                       Content="大小端:" />
+                <ComboBox x:Name="cbEndian" Grid.Row="0" Grid.Column="5" Margin="4,3,12,3"
+                          ItemsSource="{Binding Endians}"
+                          SelectedItem="{Binding SelectedEndian}" />
+
+                <StackPanel x:Name="spConnectionButtons" Grid.Row="0" Grid.Column="6" Grid.ColumnSpan="2"
+                            HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
+                    <Button x:Name="btnConnect" Width="84" Height="28" Margin="0,0,8,0"
+                            Command="{Binding ConnectCommand}"
+                            Content="建立连接" />
+                    <Button x:Name="btnDisconnect" Width="84" Height="28"
+                            Command="{Binding DisconnectCommand}"
+                            Content="断开连接" />
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <!--  ===== 2. 读写测试 =====  -->
+        <GroupBox x:Name="grpReadWrite" Grid.Row="1" Header="读写测试">
+            <Grid x:Name="gridReadWrite" Margin="8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <!--  参数行1  -->
+                    <RowDefinition Height="Auto" />
+                    <!--  参数行2  -->
+                    <RowDefinition Height="Auto" />
+                    <!--  按钮行  -->
+                    <RowDefinition Height="*" />
+                    <!--  结果区  -->
+                </Grid.RowDefinitions>
+
+                <!--  参数行1：从站地址 / 存储区 / 数据类型 / 起始地址  -->
+                <Grid x:Name="gridParamRow1" Grid.Row="0" Margin="0,4,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Label x:Name="lblSlaveAddress" Grid.Column="0" VerticalAlignment="Center" Content="从站地址:" />
+                    <TextBox x:Name="txtSlaveAddress" Grid.Column="1" Margin="4,0,12,0" VerticalContentAlignment="Center"
+                             Text="{Binding SlaveAddress}" />
+
+                    <Label x:Name="lblStorageArea" Grid.Column="2" VerticalAlignment="Center" Content="存储区:" />
+                    <ComboBox x:Name="cbStorageArea" Grid.Column="3" Margin="4,3,12,3"
+                              ItemsSource="{Binding StorageArea}"
+                              SelectedItem="{Binding SelectedStorageArea}" />
+
+                    <Label x:Name="lblDataType" Grid.Column="4" VerticalAlignment="Center" Content="数据类型:" />
+                    <ComboBox x:Name="cbDataType" Grid.Column="5" Margin="4,3,12,3"
+                              ItemsSource="{Binding DataTypes}"
+                              SelectedItem="{Binding SelectedDataType}" />
+
+                    <Label x:Name="lblStartAddress" Grid.Column="6" VerticalAlignment="Center" Content="起始地址:" />
+                    <TextBox x:Name="txtStartAddress" Grid.Column="7" Margin="4,0,12,0" VerticalContentAlignment="Center"
+                             Text="{Binding StartAddress}" />
+                </Grid>
+
+                <!--  参数行2：读取长度 / 写入数据  -->
+                <Grid x:Name="gridParamRow2" Grid.Row="1" Margin="0,4,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="3*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Label x:Name="lblReadLength" Grid.Column="0" VerticalAlignment="Center" Content="读取长度:" />
+                    <TextBox x:Name="txtReadLength" Grid.Column="1" Margin="4,0,12,0" VerticalContentAlignment="Center"
+                             Text="{Binding ReadLength}" />
+
+                    <Label x:Name="lblWriteData" Grid.Column="2" VerticalAlignment="Center" Content="写入数据(空格分割):" />
+                    <TextBox x:Name="txtWriteData" Grid.Column="3" Margin="4,0,12,0" VerticalContentAlignment="Center"
+                             Text="{Binding WriteData}" />
+                </Grid>
+
+                <!--  按钮行：靠右  -->
+                <Grid x:Name="gridButtonRow" Grid.Row="2" Margin="0,4,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel x:Name="spActionButtons" Grid.Column="1" HorizontalAlignment="Right" Orientation="Horizontal">
+                        <Button x:Name="btnClear" Width="84" Height="28" Margin="0,0,8,0"
+                                Command="{Binding ClearLogsCommand}"
+                                Content="清空日志" />
+                        <Button x:Name="btnRead" Width="84" Height="28" Margin="0,0,8,0"
+                                Command="{Binding ReadCommand}"
+                                Content="读取数据" />
+                        <Button x:Name="btnWrite" Width="84" Height="28"
+                                Command="{Binding WriteCommand}"
+                                Content="写入数据" />
+                    </StackPanel>
+                </Grid>
+
+                <!--  结果/日志区  -->
+                <Border x:Name="borderResult" Grid.Row="3" Margin="0,4,0,0" Padding="4"
+                        BorderBrush="#DDD" BorderThickness="1">
+                    <ScrollViewer x:Name="scrollLogs" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding Logs}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Margin="0,2,0,2" FontFamily="Consolas"
+                                               Foreground="{Binding Color}"
+                                               Text="{Binding Text}"
+                                               TextWrapping="Wrap" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</UserControl>

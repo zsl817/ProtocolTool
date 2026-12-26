@@ -1,0 +1,42 @@
+<UserControl x:Class="ProtocolTool.Views.Modules.BitOperationView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="720" HorizontalAlignment="Left" Margin="0,0,0,24">
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="位运算与反转" FontSize="15" FontWeight="Bold"
+                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                    <TextBlock Text="针对字节数据做位级处理，最常用于协议调试。"
+                               FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,6,0,16"/>
+
+                    <TextBlock Text="十六进制字节" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    <TextBox Text="{Binding Input, UpdateSourceTrigger=PropertyChanged}"
+                             Margin="0,4,0,12" Height="34"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <Button Content="按位取反（FF 异或）" Style="{StaticResource GhostButton}" Command="{Binding InvertCommand}"/>
+                        <Button Content="位序反转（LSB↔MSB）" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Command="{Binding BitReverseCommand}"/>
+                        <Button Content="字节顺序反转" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Command="{Binding ByteReverseCommand}"/>
+                        <Button Content="0/1 位图" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Command="{Binding BitmapCommand}"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="复制结果" Style="{StaticResource GhostButton}" Command="{Binding CopyCommand}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Text="结果" FontSize="14" FontWeight="Bold"
+                               Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+                    <TextBlock Text="{Binding Result}" FontFamily="Consolas" FontSize="14" LineHeight="24"
+                               Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

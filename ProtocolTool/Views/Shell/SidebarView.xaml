@@ -1,0 +1,78 @@
+<UserControl x:Class="ProtocolTool.Views.Shell.SidebarView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:shell="clr-namespace:ProtocolTool.Views.Shell">
+    <UserControl.Resources>
+        <!-- 菜单项按钮样式：通过 IsSelected 触发器控制高亮 -->
+        <Style x:Key="MenuItemButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#C8CDD8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="20,10,12,10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#2A303E"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                    <Setter Property="Background" Value="#2F6BFF"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- 分组标题样式 -->
+        <Style x:Key="GroupHeader" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#8890A0"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Margin" Value="20,16,0,6"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Border Background="{StaticResource SidebarBrush}">
+        <DockPanel>
+            <!-- 品牌区 -->
+            <StackPanel DockPanel.Dock="Top" Margin="20,24,20,16">
+                <TextBlock Text="{Binding BrandTitle}" Foreground="White" FontSize="16" FontWeight="Bold"/>
+                <TextBlock Text="{Binding BrandSubtitle}" Foreground="#8890A0" FontSize="11" Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <!-- 分组菜单列表 -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding Groups}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Category}" Style="{StaticResource GroupHeader}"/>
+                                <ItemsControl ItemsSource="{Binding Items}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Button Style="{StaticResource MenuItemButton}"
+                                                    Content="{Binding DisplayText}"
+                                                    Command="{Binding DataContext.SelectItemCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                                                    CommandParameter="{Binding}"/>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </DockPanel>
+    </Border>
+</UserControl>

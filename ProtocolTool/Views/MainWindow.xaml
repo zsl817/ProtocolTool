@@ -1,0 +1,29 @@
+<Window x:Class="ProtocolTool.Views.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:shell="clr-namespace:ProtocolTool.Views.Shell"
+        Title="上位机通用测试工具" Width="1120" Height="760"
+        Background="{StaticResource BgBrush}"
+        FontFamily="Microsoft YaHei UI" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!--  左侧导航（独立封装组件）  -->
+        <shell:SidebarView Grid.Column="0" DataContext="{Binding Sidebar}" />
+
+        <!--  右侧内容区  -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!--  顶部公共区域（独立封装组件）  -->
+            <shell:HeaderView Grid.Row="0" DataContext="{Binding Header}" />
+
+            <!--  模块内容容器  -->
+            <ContentControl Grid.Row="1" Margin="5,5,5,5"
+                            Content="{Binding CurrentView}" />
+        </Grid>
+    </Grid>
+</Window>
