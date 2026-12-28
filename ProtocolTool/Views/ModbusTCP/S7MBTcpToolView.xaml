@@ -1,0 +1,166 @@
+﻿<UserControl x:Class="ProtocolTool.Views.ModbusTCP.S7MBTcpToolView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:ProtocolTool.Views.ModbusTCP" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" d:DesignHeight="600" d:DesignWidth="900"
+             mc:Ignorable="d">
+    <Grid x:Name="rootGrid" Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <!--  通信参数  -->
+            <RowDefinition Height="*" />
+            <!--  数据读取  -->
+            <RowDefinition Height="*" />
+            <!--  数据写入  -->
+        </Grid.RowDefinitions>
+
+        <!--  ===== 1. 通信参数 =====  -->
+        <GroupBox x:Name="grpCommunication" Grid.Row="0" Margin="0,0,0,8" Header="通信参数">
+            <Grid x:Name="gridCommunication" Margin="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Label x:Name="lblIp" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center"
+                       Content="IP地址:" />
+                <TextBox x:Name="txtIPAddress" Grid.Row="0" Grid.Column="1" Margin="4,3,12,3"
+                         VerticalContentAlignment="Center"
+                         Text="{Binding IPAddress}" />
+
+                <Label x:Name="lblPort" Grid.Row="0" Grid.Column="2" VerticalAlignment="Center"
+                       Content="端口号:" />
+                <TextBox x:Name="txtPort" Grid.Row="0" Grid.Column="3" Margin="4,3,12,3"
+                         VerticalContentAlignment="Center"
+                         Text="{Binding Port}" />
+
+                <Label x:Name="lblEndian" Grid.Row="0" Grid.Column="4" VerticalAlignment="Center"
+                       Content="大小端:" />
+                <ComboBox x:Name="cbEndian" Grid.Row="0" Grid.Column="5" Margin="4,3,12,3"
+                          ItemsSource="{Binding Endians}"
+                          SelectedItem="{Binding SelectedEndian}" />
+
+                <StackPanel x:Name="spConnectionButtons" Grid.Row="0" Grid.Column="6" Grid.ColumnSpan="2"
+                            HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
+                    <Button x:Name="btnConnect" Width="84" Height="28" Margin="0,0,8,0"
+                            Command="{Binding ConnectCommand}"
+                            Content="建立连接" />
+                    <Button x:Name="btnDisconnect" Width="84" Height="28"
+                            Command="{Binding DisconnectCommand}"
+                            Content="断开连接" />
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <!--  ===== 2. 数据读取 =====  -->
+        <GroupBox x:Name="grpReadWrite" Grid.Row="1" Margin="0,0,0,8" Header="数据读取">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="90" />
+                    <!--  固定标签列，保证上下对齐  -->
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!--  布尔数据  -->
+                <TextBlock Grid.Row="0" Grid.Column="0" Margin="0,0,10,0" VerticalAlignment="Center"
+                           FontWeight="Bold" Text="布尔数据:" />
+                <UniformGrid Grid.Row="0" Grid.Column="1" Columns="5" Rows="1">
+                    <Border Height="28" Margin="4,0" Background="Red" />
+                    <Border Height="28" Margin="4,0" Background="Red" />
+                    <Border Height="28" Margin="4,0" Background="Red" />
+                    <Border Height="28" Margin="4,0" Background="Red" />
+                    <Border Height="28" Margin="4,0" Background="Red" />
+                </UniformGrid>
+
+                <!--  整型数据  -->
+                <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,0,10,0" VerticalAlignment="Center"
+                           FontWeight="Bold" Text="整型数据:" />
+                <UniformGrid Grid.Row="1" Grid.Column="1" Columns="5" Rows="1">
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="0" />
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="0" />
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="0" />
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="0" />
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="0" />
+                </UniformGrid>
+
+                <!--  浮点数据  -->
+                <TextBlock Grid.Row="2" Grid.Column="0" Margin="0,0,10,0" VerticalAlignment="Center"
+                           FontWeight="Bold" Text="浮点数据:" />
+                <UniformGrid Grid.Row="2" Grid.Column="1" Columns="5" Rows="1">
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="0.0" />
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="0.0" />
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="0.0" />
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="0.0" />
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="0.0" />
+                </UniformGrid>
+
+                <!--  字符串数据  -->
+                <TextBlock Grid.Row="3" Grid.Column="0" Margin="0,0,10,0" VerticalAlignment="Center"
+                           FontWeight="Bold" Text="字符串数据:" />
+                <UniformGrid Grid.Row="3" Grid.Column="1" Columns="2" Rows="1">
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="我是字符串" />
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="我是字符串" />
+                </UniformGrid>
+            </Grid>
+        </GroupBox>
+
+        <!--  ===== 3. 数据写入 =====  -->
+        <GroupBox x:Name="grpWrite" Grid.Row="2" Header="数据写入">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!--  整型数据  -->
+                <TextBlock Grid.Row="0" Grid.Column="0" Margin="0,0,10,0" VerticalAlignment="Center"
+                           FontWeight="Bold" Text="整型数据:" />
+                <UniformGrid Grid.Row="0" Grid.Column="1" Columns="5" Rows="1">
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="0" />
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="0" />
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="0" />
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="0" />
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="0" />
+                </UniformGrid>
+
+                <!--  浮点数据  -->
+                <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,0,10,0" VerticalAlignment="Center"
+                           FontWeight="Bold" Text="浮点数据:" />
+                <UniformGrid Grid.Row="1" Grid.Column="1" Columns="5" Rows="1">
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="0.0" />
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="0.0" />
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="0.0" />
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="0.0" />
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="0.0" />
+                </UniformGrid>
+
+                <!--  字符串数据  -->
+                <TextBlock Grid.Row="2" Grid.Column="0" Margin="0,0,10,0" VerticalAlignment="Center"
+                           FontWeight="Bold" Text="字符串数据:" />
+                <UniformGrid Grid.Row="2" Grid.Column="1" Columns="2" Rows="1">
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="我是字符串" />
+                    <TextBox Margin="4,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Text="我是字符串" />
+                </UniformGrid>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</UserControl>
