@@ -36,8 +36,6 @@ namespace ModbusTCPLib
         /// <summary>串口事务锁，保证"发一帧+收一帧"不被其他线程插队</summary>
         private readonly object _ioLock = new object();
 
-
-
         public bool IsConnected
         {
             get
@@ -443,19 +441,15 @@ namespace ModbusTCPLib
 
         private bool WriteMultipleCoilsCore(ushort start, int quantity, byte[] data)
         {
+            int mbapLength = 7 + data.Length;
             //事务标识符+协议标识符+长度+单元标识+功能码+起始地址+数量+字节数+数据
             ByteArray sendCommand = new ByteArray()
                 .AddByte(0x00, 0x00, 0x00, 0x00)//事务标识符+协议标识符
-                .AddByte(0x00, 0x00, SlaveId, 0x0F)//长度占位，稍后回填
+               .AddByte((byte)(mbapLength >> 8), (byte)(mbapLength & 0xFF), SlaveId, 0x0F)//长度占位，稍后回填
                 .AddByte(start)//起始地址
                 .AddByte((ushort)quantity)//线圈数量
                 .AddByte((byte)data.Length)//字节数
                 .AddByte(data);//数据
-
-            // 回填 MBAP 长度 = 单元标识(1) + PDU(1+2+2+1+data.Length)
-            int mbapLength = 6 + data.Length;
-            sendCommand.Array[4] = (byte)(mbapLength >> 8);
-            sendCommand.Array[5] = (byte)(mbapLength & 0xFF);
 
             byte[] receive = null;
             if (SendAndReceive(sendCommand.Array, ref receive))
@@ -598,18 +592,16 @@ namespace ModbusTCPLib
         private bool WriteMultipleRegistersCore(ushort start, int quantity, byte[] data)
         {
             //事务标识符+协议标识符+长度+单元标识+功能码+起始地址+数量+字节数+数据
+            // 回填 MBAP 长度 = 单元标识(1) + PDU(1+2+2+1+data.Length)
+            int mbapLength = 7 + data.Length;
             ByteArray sendCommand = new ByteArray()
                 .AddByte(0x00, 0x00, 0x00, 0x00)//事务标识符+协议标识符
-                .AddByte(0x00, 0x00, SlaveId, 0x10)//长度占位，稍后回填
+                .AddByte((byte)(mbapLength >> 8), (byte)(mbapLength & 0xFF), SlaveId, 0x10)//长度占位，稍后回填
                 .AddByte(start)//起始地址
                 .AddByte((ushort)quantity)//寄存器数量
                 .AddByte((byte)data.Length)//字节数
                 .AddByte(data);//数据
 
-            // 回填 MBAP 长度 = 单元标识(1) + PDU(1+2+2+1+data.Length)
-            int mbapLength = 7 + data.Length;
-            sendCommand.Array[4] = (byte)(mbapLength >> 8);
-            sendCommand.Array[5] = (byte)(mbapLength & 0xFF);
 
             byte[] receive = null;
             if (SendAndReceive(sendCommand.Array, ref receive))
