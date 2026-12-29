@@ -21,7 +21,7 @@ namespace ProtocolTool.Views.ModbusTCP
     /// <summary>
     /// 模块 5：Modbus协议
     /// </summary>
-    [ToolModule("Modbus协议", 5)]
+    [ToolModule("Modbus协议", 7)]
     public class S7MBTcpToolModule : IToolModule
     {
         public string Title => "ModbusTCP与西门子PLC通信";

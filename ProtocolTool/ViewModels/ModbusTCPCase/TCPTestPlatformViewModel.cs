@@ -61,7 +61,7 @@ namespace ProtocolTool.ViewModels.ModbusTCPCase
             set => SetProperty(ref _selectedDataType, value);
         }
 
-        private string _iPAddress; // 默认值
+        private string _iPAddress = "127.0.0.1"; // 默认值
         public string IPAddress
         {
             get => _iPAddress;
@@ -75,7 +75,7 @@ namespace ProtocolTool.ViewModels.ModbusTCPCase
             }
         }
 
-        private int _port; // 默认值
+        private int _port = 502; // 默认值
         public int Port
         {
             get => _port;
@@ -102,7 +102,7 @@ namespace ProtocolTool.ViewModels.ModbusTCPCase
                 }
             }
         }
-        private int _slaveAddress; // 默认值
+        private int _slaveAddress = 1; // 默认值
         public int SlaveAddress
         {
             get => _slaveAddress;
@@ -117,7 +117,7 @@ namespace ProtocolTool.ViewModels.ModbusTCPCase
             }
         }
 
-        private int _startAddress; // 默认值
+        private int _startAddress = 0; // 默认值
         public int StartAddress
         {
             get => _startAddress;
@@ -131,7 +131,7 @@ namespace ProtocolTool.ViewModels.ModbusTCPCase
             }
         }
 
-        private int _readLength; // 默认值
+        private int _readLength = 10; // 默认值
         public int ReadLength
         {
             get => _readLength;
@@ -158,11 +158,6 @@ namespace ProtocolTool.ViewModels.ModbusTCPCase
             ReadCommand = new RelayCommand(OnReadData);
             WriteCommand = new RelayCommand(OnWriteData);
             ClearLogsCommand = new RelayCommand(() => Logs.Clear());
-            IPAddress = "127.0.0.1";
-            Port = 502;
-            SlaveAddress = 1;
-            StartAddress = 0;
-            ReadLength = 10;
             SelectedStorageArea = StorageArea.FirstOrDefault() ?? string.Empty;
             SelectedEndian = Endians.FirstOrDefault() ?? string.Empty;
             SelectedDataType = DataTypes.FirstOrDefault() ?? string.Empty;
